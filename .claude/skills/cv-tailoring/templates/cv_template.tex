@@ -1,0 +1,74 @@
+%% CV worked example — resume.cls, one page.
+%% Sections, in order: EXPERIENCE / PROJECTS / EDUCATION / SKILLS.
+%% This is a WORKED EXAMPLE, not a mail-merge template. For the copy/setup
+%% procedure and token-filling rules, see references/tailoring.md's Setup
+%% and "Filling the template" sections — don't duplicate those steps here.
+%% Compile with: xelatex cv.tex  (resume.cls must be in the same directory).
+%% XeLaTeX is this CV template's authoritative compiler. Inspect its final
+%% PDF per verification.md; run any compatibility experiment in a temporary
+%% directory so it cannot overwrite the verified deliverable.
+%% The header (name/address) is emitted automatically by resume.cls, which
+%% hooks \begin{document} itself to print \printname/\printaddress — do not
+%% call \maketitle explicitly, it is not redefined here and will just run
+%% article's default (broken, since \@title is unset).
+%%
+%% Per-section \vspace values below (-10pt/-7pt/-5pt/-7pt) are the
+%% tuned for this layout, not arbitrary — keep them
+%% exact rather than collapsing to one uniform value.
+
+\documentclass{resume}
+\usepackage{enumitem}
+\usepackage[subtle]{savetrees}
+\usepackage[left=0.4in,top=0.4in,right=0.4in,bottom=0.4in]{geometry}
+
+\name{FULL-NAME}
+\address{%
+    \href{mailto:EMAIL}{EMAIL} \quad \href{https://LINKEDIN-URL}{LINKEDIN-DISPLAY} \quad \href{https://PORTFOLIO-URL}{PORTFOLIO-DISPLAY}
+}
+
+\begin{document}
+\begin{rSection}{EXPERIENCE}
+
+\textbf{JOB-TITLE-ONE}\hfill START-DATE-ONE -- END-DATE-ONE\\
+COMPANY-NAME-ONE \textit{\footnotesize $\|$ KEY-TECH-ONE} \hfill \textit{LOCATION-ONE}
+    \begin{itemize}[itemsep=-3pt, topsep=0pt]
+    \vspace{-4pt}
+        \item XYZ-BULLET-ONE-A
+        \item XYZ-BULLET-ONE-B
+    \end{itemize}
+\vspace{-4pt}
+
+\textbf{JOB-TITLE-TWO}\hfill START-DATE-TWO -- END-DATE-TWO\\
+COMPANY-NAME-TWO \hfill \textit{LOCATION-TWO}
+    \begin{itemize}[itemsep=-3pt, topsep=0pt]
+    \vspace{-4pt}
+        \item XYZ-BULLET-TWO-A
+    \end{itemize}
+
+\end{rSection}
+\vspace{-7pt}
+
+\begin{rSection}{PROJECTS}
+\textbf{PROJECT-NAME-ONE} \,|\, PROJECT-TECH-LIST-ONE \\
+PROJECT-DESCRIPTION-AND-OUTCOME-ONE
+\vspace{-3pt}
+
+\textbf{PROJECT-NAME-TWO} \,|\, PROJECT-TECH-LIST-TWO \\
+PROJECT-DESCRIPTION-AND-OUTCOME-TWO
+\end{rSection}
+\vspace{-5pt}
+
+\begin{rSection}{EDUCATION}
+{\bf INSTITUTION-NAME} \hfill EDU-START-DATE -- EDU-END-DATE\\
+\textbf{DEGREE-AND-MAJOR}\\
+\small Courses: RELEVANT-COURSEWORK
+\end{rSection}
+\vspace{-7pt}
+
+\begin{rSection}{SKILLS}
+\textbf{SKILL-CATEGORY-ONE} \,|\, SKILL-LIST-ONE\\
+\textbf{SKILL-CATEGORY-TWO} \,|\, SKILL-LIST-TWO\\
+\textbf{SKILL-CATEGORY-THREE} \,|\, SKILL-LIST-THREE
+\end{rSection}
+
+\end{document}

@@ -1,0 +1,17 @@
+# Your career data. Never commit it to a public repository.
+knowledge_base/*
+!knowledge_base/*.example.*
+applications/
+job_search/
+Docs/
+
+# Local tool state
+.claude/settings.local.json
+.claude/.cc-writes/
+.playwright-mcp/
+.DS_Store
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out

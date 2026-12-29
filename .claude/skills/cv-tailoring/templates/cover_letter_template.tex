@@ -1,0 +1,45 @@
+%% Cover letter worked example — prose only, EB Garamond, one page.
+%% This is a WORKED EXAMPLE, not a mail-merge template. For the copy/setup
+%% procedure and token-filling rules, see references/cover-letter.md's Setup
+%% and "Filling the template" sections — don't duplicate those steps here.
+%% No bullet lists. \vspace{1em} between paragraphs. Compile with: pdflatex cover_letter.tex
+
+\documentclass[12pt,a4paper]{article}
+\usepackage[english]{babel}
+\usepackage{ebgaramond}
+\usepackage[utf8]{inputenc}
+\usepackage[autostyle]{csquotes}
+\usepackage[bottom=0.5cm, right=1.5cm, left=1.5cm, top=1.5cm]{geometry}
+\usepackage[colorlinks=true, urlcolor=blue]{hyperref}
+\pagestyle{empty}
+
+\begin{document}
+\begin{flushright}
+    FULL-NAME \\
+    \href{mailto:EMAIL}{EMAIL} \\
+    \href{https://LINKEDIN-URL}{LINKEDIN-DISPLAY}
+\end{flushright}
+
+\vspace{1em}
+\today
+
+\vspace{1em}
+Dear HIRING-CONTACT-OR-TEAM,
+
+\vspace{1em}
+OPENING-PARAGRAPH-WITH-SPECIFIC-VERIFIED-COMPANY-HOOK
+
+\vspace{1em}
+BODY-PARAGRAPH-ONE-CONNECTING-KB-EXPERIENCE-TO-ROLE
+
+\vspace{1em}
+BODY-PARAGRAPH-TWO-ADDRESSING-A-KEY-REQUIREMENT
+
+\vspace{1em}
+CLOSING-PARAGRAPH-WITH-CALL-TO-ACTION
+
+\vspace{1em}
+Sincerely, \\
+FULL-NAME
+
+\end{document}

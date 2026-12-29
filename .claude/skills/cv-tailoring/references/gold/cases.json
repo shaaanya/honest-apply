@@ -1,0 +1,96 @@
+{
+  "_readme": "Example dataset for application messages. Everything here is fictional. status: gold = approved final text; negative = a rejected full draft; snippet = a rejected phrase. expectRules lists lint rules a negative must trip (empty = semantic failure, only the rubric in message-craft.md catches it). originalExpectRules does the same for the first draft of a gold case. Optional: overcorrected_draft with overcorrected_expectRules, and lintIgnore with the reason in note. Add your own cases as you correct drafts. Run: node .claude/skills/cv-tailoring/scripts/lint-message.mjs --selftest",
+  "cases": [
+    {
+      "id": "example-backend-letter",
+      "status": "gold",
+      "format": "letter",
+      "language": "en",
+      "vacancy": "Backend engineer, order processing (fictional)",
+      "original": "Dear Globex team,\n\nI am excited to apply. I am a perfect fit for this role: I leverage robust APIs — and more.\n\nI look forward to hearing from you.",
+      "final": "Dear Globex team,\n\nAt Initech I worked on the service that takes orders from partner shops. Partners retried on timeout, and some orders arrived twice. I added an idempotency key to the order endpoint and a unique constraint behind it, so a repeated request returned the first order instead of creating a second one.\n\nBefore that I moved the nightly stock report from a spreadsheet to a scheduled SQL job, which let the warehouse team start an hour earlier.\n\nHappy to talk about how my experience could be useful to Globex.\n\nKind regards,\nAlex Example",
+      "corrections": ["Say what you built and why it was needed. Drop the self-assessment."],
+      "failure_classes": ["generic-excitement", "self-assessment"],
+      "why": "The final names one problem, the mechanism that fixed it and the result.",
+      "originalExpectRules": ["colon", "em-dash", "jd-echo", "generic-close"]
+    },
+    {
+      "id": "example-recruiter-dm-ru",
+      "status": "gold",
+      "format": "dm",
+      "language": "ru",
+      "vacancy": "Backend-разработчик (fictional)",
+      "original": "Свой сервис заказов я сделал один. В проекте на PostgreSQL я написал тест.",
+      "final": "Здравствуйте! Увидел вашу вакансию backend-разработчика в LinkedIn, резюме прикрепил.\n\nВ Initech я разрабатывал сервис приёма заказов от магазинов-партнёров. Повторный запрос после таймаута не создавал второй заказ. Это проверял интеграционный тест с настоящей базой PostgreSQL.\n\nБуду рад обсудить, чем мой опыт может быть полезен Globex.",
+      "corrections": ["Проект не бывает «на базе данных». Не начинать с тезиса о том, что сделал всё один."],
+      "failure_classes": ["solo-thesis", "wrong-technical-relationship"],
+      "why": "The final opens on the work and describes the database as what the test runs against.",
+      "originalExpectRules": ["solo-thesis", "project-on-db"]
+    },
+    {
+      "id": "example-credential-stack",
+      "status": "negative",
+      "format": "letter",
+      "language": "en",
+      "vacancy": "Marketing data analyst (fictional)",
+      "original": "Dear Hooli team,\n\nI wrote SQL for the order dashboards at Initech. I also led a migration to a new job scheduler. I hold a certificate in statistics. I built a mobile game that three hundred people played.\n\nHappy to talk about how my experience could be useful to Hooli.",
+      "final": "",
+      "corrections": ["Four unrelated facts. Nothing says why they matter for marketing analytics."],
+      "failure_classes": ["credential-stack", "no-argument"],
+      "why": "Lint clean, but the letter would fit any employer. Only the swap and recap checks catch it.",
+      "expectRules": []
+    },
+    {
+      "id": "snippet-test-task",
+      "status": "snippet",
+      "format": "letter",
+      "language": "en",
+      "vacancy": "any",
+      "original": "I would be glad to complete a test task.",
+      "final": "",
+      "corrections": ["Do not volunteer unpaid work."],
+      "failure_classes": ["test-task-offer"],
+      "why": "If the employer has a test task, they will ask.",
+      "expectRules": ["test-task"]
+    },
+    {
+      "id": "snippet-loc-stat",
+      "status": "snippet",
+      "format": "letter",
+      "language": "en",
+      "vacancy": "any",
+      "original": "The service has 12k lines of code.",
+      "final": "",
+      "corrections": ["Size is not evidence."],
+      "failure_classes": ["empty-metric"],
+      "why": "Lines of code say nothing about what the work achieved.",
+      "expectRules": ["loc-stat"]
+    },
+    {
+      "id": "snippet-company-flattery",
+      "status": "snippet",
+      "format": "letter",
+      "language": "en",
+      "vacancy": "any",
+      "original": "Your innovative approach to logistics stood out to me.",
+      "final": "",
+      "corrections": ["Do not describe the company to itself."],
+      "failure_classes": ["company-flattery"],
+      "why": "The sentence carries no fact about the candidate.",
+      "expectRules": ["company-flattery"]
+    },
+    {
+      "id": "snippet-ai-phrasing",
+      "status": "snippet",
+      "format": "letter",
+      "language": "en",
+      "vacancy": "any",
+      "original": "The dashboard serves as a testament to teamwork, highlighting its pivotal role.",
+      "final": "",
+      "corrections": ["Say what the dashboard showed and who used it."],
+      "failure_classes": ["inflated-significance"],
+      "why": "Three stock patterns and no information.",
+      "expectRules": ["copula-avoid", "significance", "ing-tail", "ai-isms"]
+    }
+  ]
+}

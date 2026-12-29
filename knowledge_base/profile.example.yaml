@@ -1,0 +1,54 @@
+# Fictional candidate. Copy to profile.yaml and replace everything.
+# Schema and rules: .claude/skills/cv-tailoring/references/kb-schema.md
+
+identity:
+  name: "Alex Example"
+  legal_name: ""
+  location: "Lisbon, Portugal"
+  email: "alex@example.com"
+  phone: ""
+  linkedin: "linkedin.com/in/alex-example"
+  portfolio: ""
+  languages: ["English (fluent)", "Portuguese (native)"]
+  work_authorization: "EU citizen. Needs sponsorship outside the EU."
+
+education:
+  - degree: "BSc Computer Science"
+    institution: "Example University"
+    location: "Lisbon, Portugal"
+    start: "Sep 2019"
+    end: "Jun 2022"
+    status: completed   # completed | in_progress | not_completed
+    gpa: ""
+    honors: ""
+    topics: ["Databases", "Distributed Systems", "Statistics"]
+
+experience:
+  - title: "Backend Engineer"
+    company: "Initech"
+    location: "Lisbon, Portugal"
+    start: "Jul 2022"
+    end: "Present"
+    tech: ["Python", "PostgreSQL", "Docker"]
+    achievements:
+      - description: "Added idempotency keys to the partner order API so client retries stopped creating duplicate orders. Personal work, in production."
+        metric: ""   # no measured number, so none is claimed
+      - description: "Replaced a manual spreadsheet stock report with a scheduled SQL job. Personal work, in production."
+        metric: "report ready 1 hour earlier each day"
+
+projects:
+  - name: "Tide Table"
+    date: "2024"
+    description: "Command-line tool that prints tide times for a chosen harbour. Personal project, no commercial use."
+    tech: ["Go", "SQLite"]
+    outcome: ""
+
+skills:
+  primary: ["Python", "SQL"]
+  secondary: ["Go"]
+  domain: ["Order processing"]
+  tools: ["Docker", "Git"]
+
+certifications: []
+publications: []
+awards: []
