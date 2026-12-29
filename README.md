@@ -1,4 +1,4 @@
-# honest-apply
+# shoeleather
 
 Claude Code skills for finding jobs and applying to them. Claude tailors your CV
 to a vacancy, writes the letter, and fills in the application form. It works only
@@ -41,8 +41,8 @@ The scripts have been run on macOS only.
 ## Set up
 
 ```bash
-git clone https://github.com/shaaanya/honest-apply.git
-cd honest-apply
+git clone https://github.com/shaaanya/shoeleather.git
+cd shoeleather
 cp knowledge_base/profile.example.yaml knowledge_base/profile.yaml
 cp knowledge_base/notes.example.md knowledge_base/notes.md
 claude
